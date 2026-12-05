@@ -1,0 +1,14 @@
+name: pancan-mlpr
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - "python>=3.14,<3.15"
+  - "numpy>=2.4,<2.5"
+  - "pandas>=3.0,<3.1"
+  - "scikit-learn>=1.9,<1.10"
+  - "matplotlib>=3.11,<3.12"
+  - "threadpoolctl>=3,<4"
+  - "jupyterlab>=4,<5"
+  - ipykernel
+  - nbconvert
