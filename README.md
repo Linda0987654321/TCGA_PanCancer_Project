@@ -1,6 +1,6 @@
 # TCGA Pan-Cancer RNA-seq classification
 
-This Machine Learning and Pattern Recognition project asks how many gene-expression measurements are needed to classify five tumour types. The notebook starts with an all-gene logistic regression baseline, then compares logistic regression, a decision tree, random forest and an RBF SVM using 5, 20, 100 and all 20,531 genes.
+This Machine Learning and Pattern Recognition project asks how many gene-expression measurements are needed to classify five tumour types. The notebook starts with an all-gene logistic regression baseline, then compares logistic regression, a decision tree, and random forest using 5, 20, 100 and all 20,531 genes.
 
 ## Quick start
 
@@ -18,6 +18,10 @@ Select the Python kernel from `pancan-mlpr` and run the cells from top to bottom
 
 The same environment works with a notebook-capable editor such as VS Code or PyCharm. Open the repository as a folder, select the `pancan-mlpr` Conda interpreter as the notebook kernel, and run the notebook from the project root. If the editor has trouble detecting the environment, start JupyterLab using the terminal commands above.
 
+The exact versions used for the final execution:
+Python: 3.14.11
+scikit-learn: 1.10.0
+
 ## Files
 
 | File | Contents |
@@ -27,6 +31,8 @@ The same environment works with a notebook-capable editor such as VS Code or PyC
 | `data/data.csv.gz` | The 801 × 20,531 UCI expression matrix, plus sample IDs. Python reads it directly. |
 | `data/labels.csv` | Tumour type for every sample ID. |
 | `data/gene_annotation.csv` | Verified legacy gene symbols and aggregate match counts for the 20-gene panel. The notebook uses this file to name the selected features after modelling. |
+
+## Dataset and provenance
 
 Fiorini, S. (2016). *Gene expression cancer RNA-Seq* [Dataset]. UCI Machine Learning Repository. DOI 10.24432/C5R88H. [Dataset citation](https://doi.org/10.24432/C5R88H) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
@@ -46,7 +52,7 @@ To export saved text, tables and graphs without the code:
 jupyter nbconvert --to html --template classic --no-input --no-prompt TCGA_PanCancer_Discussion.ipynb
 ```
 
-Open the HTML in a browser and choose **Print → Save as PDF**. Remove `--no-input` to include code. The notebook stores the exact tuning and comparison scores in `tuning_results`, `best` and `test_results`.
+Open the HTML in a browser and choose **Print → Save as PDF**. Remove `--no-input` to include code. The notebook stores the tuning results in `tuning_scores` and `tuning_summary`, the selected configurations in `best`, and the final test comparisons in `test_results`.
 
 ## Troubleshooting
 
