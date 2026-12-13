@@ -1,0 +1,72 @@
+{% extends 'classic/index.html.j2' %}
+
+{% block html_head_css %}
+{{ super() }}
+<style id="report-print-layout">
+@page {
+  size: A4;
+  margin: 12mm 16mm;
+  /* Empty margin boxes suppress the browser's default header and footer in Chromium. */
+  @top-center { content: ""; }
+  @bottom-center { content: ""; }
+}
+
+@media print {
+  body,
+  div#notebook,
+  div#notebook-container {
+    margin: 0;
+    padding: 0;
+  }
+  div#notebook-container {
+    width: 100%;
+    max-width: none;
+  }
+  div#notebook {
+    font-size: 13.5px;
+    line-height: 18px;
+  }
+  div.cell {
+    padding-block: 2px;
+  }
+  div.cell,
+  div.output_wrapper,
+  div.output {
+    break-inside: auto;
+  }
+  div.output_area {
+    break-inside: avoid;
+  }
+  div.text_cell_render {
+    padding-block: 0;
+  }
+  .rendered_html p {
+    margin: 0 0 5pt;
+  }
+  .rendered_html h1,
+  .rendered_html h2,
+  .rendered_html h3 {
+    break-after: avoid;
+    margin-block: 8pt 5pt;
+  }
+  div.celltag_report-title {
+    break-inside: avoid;
+  }
+  .celltag_report-title .rendered_html h1 {
+    font-size: 23pt;
+    line-height: 1.12;
+    margin-block: 6pt 8pt;
+  }
+  .celltag_report-title .rendered_html p {
+    margin-bottom: 8pt;
+  }
+  div.celltag_report-tuning {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+  div.celltag_report-tuning-caption {
+    break-before: avoid;
+  }
+}
+</style>
+{% endblock html_head_css %}
